@@ -1,0 +1,107 @@
+<ui:composition template="/templates/template.xhtml"
+		xmlns:h="jakarta.faces.html" 
+		xmlns:p="primefaces"
+		xmlns:f="jakarta.faces.core" 
+		xmlns:ui="jakarta.faces.facelets">
+
+	<ui:define name="title">Lista de usuários</ui:define>
+
+	<ui:define name="content">
+		<h:form id="listaForm">
+			
+			<p:growl id="messages" life="3000" />
+
+			<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+				
+				<p:commandButton icon="pi pi-plus" value="Novo"
+					oncomplete="PF('editarDialogWV').show()"
+					update="editarDialog" process="@this" />				
+			</div>
+
+			<p:dataTable id="usuariosTable" value="#{manterUsuarioBean.usuarios}" var="usuario"
+						 stripedRows="true" paginator="true" rows="10"
+						 paginatorPosition="bottom"
+						 emptyMessage="Nenhum usuário cadastrado.">
+
+				<p:column headerText="Id" sortBy="#{usuario.id}" style="width: 8rem;">
+					<h:outputText value="#{usuario.id}" />
+				</p:column>
+
+				<p:column headerText="Nome" sortBy="#{usuario.nome}">
+					<h:outputText value="#{usuario.nome}" />
+				</p:column>
+
+				<p:column headerText="Ações" style="width: 9rem; text-align: center;">
+					
+					<p:commandButton icon="pi pi-pencil" title="Editar usuário"
+						oncomplete="PF('editarDialogWV').show()"
+						update="listaForm:editarDialog" process="@this">
+						<f:setPropertyActionListener target="#{manterUsuarioBean.usuario}"
+							value="#{usuario}" />
+					</p:commandButton>
+	
+					<p:commandButton icon="pi pi-trash" title="Excluir usuário"
+						onclick="PF('confirmacaoExclusaoWV').show();" process="@this">
+						<f:setPropertyActionListener target="#{manterUsuarioBean.usuario}"
+							value="#{usuario}" />
+					</p:commandButton>
+				
+				
+				</p:column>
+			</p:dataTable>
+
+			<p:dialog id="editarDialog" header="Atendimento"
+				widgetVar="editarDialogWV" modal="true" resizable="true"
+				closeOnEscape="true" showEffect="explode" hideEffect="explode"
+				width="100%" position="center top" maximizable="true" height="70%"
+				fitViewport="true" responsive="true">
+
+				<p:panelGrid id="editarGrid" columns="2" style="width: 100%"
+					columnClasses="rotulo, campo">
+
+					<p:outputLabel value="Id" for="id" />
+					<p:inputText id="id" size="20" maxlength="20"
+						value="#{manterUsuarioBean.usuario.id}" readonly="true" />
+
+					<p:outputLabel value="Nome" for="nome" />
+					<h:panelGroup>
+						<p:inputText id="nome" size="60" maxlength="80" required="true"
+							validatorMessage="O nome é obrigatório."
+							value="#{manterUsuarioBean.usuario.nome}" />
+					</h:panelGroup>					
+
+					<h:panelGroup>
+						<p:commandButton icon="pi pi-save" id="salvarButton"
+							value="Salvar" title="Grava dados do usuario"
+							actionListener="#{manterUsuarioBean.salvar}"
+							oncomplete="if (!args.validationFailed) PF('editarDialogWV').hide()"
+							update="usuariosTable editarGrid messages" process="@this editarGrid">
+						</p:commandButton>
+
+						<p:spacer width="10px" />
+
+						<p:commandButton icon="pi pi-thumbs-up" value="Sair"
+							actionListener="#{manterUsuarioBean.limpar}"
+							update="listaForm"
+							onclick="PF('editarDialogWV').hide();" process="@this" />
+					</h:panelGroup>
+
+				</p:panelGrid>
+			</p:dialog>
+
+			<p:confirmDialog id="confirmacaoExclusaoDialog"
+				widgetVar="confirmacaoExclusaoWV"
+				message="Tem certeza que deseja excluir o usuario #{manterUsuarioBean.usuario.nome}?"
+				header="Exclusão de usuario" severity="alert">
+				<p:button icon="pi pi-thumbs-down" value="Não"
+					onclick="PF('confirmacaoExclusaoWV').hide(); return false;"
+					process="@this" />
+				<p:commandButton icon="pi pi-thumbs-up" value="Sim"
+					update="usuariosTable"
+					onclick="PF('confirmacaoExclusaoWV').hide();"
+					action="#{manterUsuarioBean.excluir}" process="@this" />
+			</p:confirmDialog>
+		</h:form>
+	</ui:define>
+
+</ui:composition>

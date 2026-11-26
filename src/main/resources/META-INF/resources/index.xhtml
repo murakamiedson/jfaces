@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:h="jakarta.faces.html" 
+	xmlns:p="primefaces"
+	xmlns:f="jakarta.faces.core" 
+	xmlns:ui="jakarta.faces.facelets">
+<h:head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>
+		<ui:insert name="title">JoinFaces - Jakarta Faces com Spring Boot</ui:insert>
+	</title>
+	<h:outputStylesheet name="css/app.css" />
+</h:head>
+<h:body>
+
+	<div style="max-width: 560px; margin: 3rem auto; text-align: center;">
+		<p:card>
+			<f:facet name="header">
+				<i class="pi pi-home" style="font-size: 3rem; display: block; padding-top: 1.5rem; color: #2563eb;" />
+			</f:facet>
+
+			<f:facet name="title">Bem-vindo!</f:facet>
+			<f:facet name="subtitle">Jakarta Faces + Spring Boot</f:facet>
+
+			<p:tag value="Spring Boot e Jakarta Faces juntos através do JoinFaces" severity="info" icon="pi pi-comment"
+				style="font-size: 1rem; padding: 0.5rem 1rem;" />
+
+			<div style="max-width: 560px; margin: 3rem auto; text-align: center;">
+				<p:link value="Entrar" outcome="/restricted/home/home"/> 
+			</div>
+			
+		</p:card>
+	</div>
+
+</h:body>
+
+</html>

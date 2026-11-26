@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns="http://w3.org"
+			xmlns:h="jakarta.faces.html"
+			xmlns:ui="jakarta.faces.facelets">
+<h:head>
+	<title><ui:insert name="title">JoinFaces - Jakarta Faces com Spring Boot</ui:insert></title>
+
+</h:head>
+<h:body>
+	
+	<div class="content" id="header">
+		<ui:include src="header.xhtml" />
+	</div>	
+
+	<div class="content" id="conteudo">			
+		<ui:insert name="content">Body</ui:insert>
+	</div>	
+
+</h:body>
+</html>
