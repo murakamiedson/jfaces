@@ -2,6 +2,6 @@
 
 ## *Descrição*
 
-Exemplo de uma aplicação web java Spring e Jakarta Faces com: JoinFaces, Primefaces e H2
+Exemplo de uma aplicação web Java Spring e Jakarta Faces com: JoinFaces, Primefaces e H2
 
-Próxima fase será trocar H2 por MySql e implementr o Sping Security
+Próxima fase será trocar H2 por MySql e implementar o Spring Security
